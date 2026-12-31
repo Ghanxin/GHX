@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>协议模拟器</title>
+    <meta charset="UTF-8">
+    <style>
+        
+        * {font-family: KaiTi;
+        }
+
+        .homepage-image{
+            width: 100vw;
+            height: 95vh;
+            background-image: url("photo/homepage.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .homeinteraction{
+            font-size: 30px;
+            color:rgb(38, 234, 67);
+            margin-top: 40px;
+            text-align: center;
+            cursor: pointer
+        }
+
+        .homeinteraction:hover{
+            color: rgb(228, 228, 130);
+        }
+        
+        .game-background{
+            width: 100vw;
+            height: 95vh;
+            background-image: url("photo/gamebackground.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .box1{
+            position: absolute;
+            left: 50%; 
+            bottom: 50px; 
+            transform: translateX(-50%); 
+            width: 85%;
+            height: 20vh;
+            background-color: rgba(117, 189, 245, 0.5);
+            border: 3px solid #ffd700; 
+            border-radius: 10px; 
+            padding: 20px;
+            font-size: 24px;
+            color: rgb(0, 0, 0); 
+            line-height: 1.7; 
+            box-sizing: border-box; 
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .box1:hover {
+            background-color: rgba(117, 189, 245, 0.7);
+        }
+
+        .box1:hover .continue-tip {
+            color: rgba(30, 30, 30, 0.8);
+        }
+        
+        .plotbackground1{
+            width: 100vw;
+            height: 95vh;
+            background-image: url("photo/plotbackground1.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .plotbackground2{
+            width: 100vw;
+            height: 95vh;
+            background-image: url("photo/plotbackground2.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .plotbackground3{
+            width: 100vw;
+            height: 95vh;
+            background-image: url("photo/plotbackground3.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .floating-button{
+            position: fixed;
+            top:30%;
+            left:20%;
+        }
+
+        .back{
+            position: fixed;
+            top:5%;
+            left:2%;
+        }
+
+        .first{
+            position: fixed;
+            top:0%;
+            left:2%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-button" id="opt0">
+        <div class="homeinteraction" onclick="box4()">A.“我们保证送达，全程跟踪，丢失必赔。”（费用高，速度慢）</div>
+        <div class="homeinteraction" onclick="box5()">B.“我们快速送达，但不负责丢失。”（费用低，速度较快）</div>
+        <div class="homeinteraction" onclick="box6()">C.我不知道，随便吧</div>
+    </div>
+
+    <div class="floating-button" id="opt1">
+        <div class="homeinteraction" onclick="box7()">A.可靠模式 (TCP)：“保证每一帧画面都清晰完整。”</div>
+        <div class="homeinteraction" onclick="box8()">B.快速模式 (UDP)：“全力保障流畅，可能偶尔有丢帧。”</div>
+        <div class="homeinteraction" onclick="box9()">C.加密安全模式 (TCP+TLS)：“既安全又可靠。”</div>
+    </div>
+
+    <div class="floating-button" id="opt2">
+        <div class="homeinteraction" onclick="box10()">A.普通运送：“走标准安全流程。”</div>
+        <div class="homeinteraction" onclick="box11()">B.武装押运：“启用最高级别加密与身份验证。”</div>
+        <div class="homeinteraction" onclick="box12()">C.相信世界是美好的：“没必要吧，光天化日之下。”</div>
+    </div>
+
+    <div class="back" id="return">
+        <div class="homeinteraction" onclick="returnback()">返回章节选择</div>
+    </div>
+
+    <div class="first">
+        <div class="homeinteraction" onclick="firstpage()">首页</div>
+    </div>
+
+
+    <div class="homepage-image" id="Nob.1">
+        <div style="text-align: center; font-size: 50px;padding: 100px 0 50px">协议模拟器</div>
+        <div class="homeinteraction" onclick="begin()">开始游戏</div>
+        <div class="homeinteraction" onclick="showIntroduction()">游戏简介</div>
+        <div class="homeinteraction" onclick="help()">帮助</div>
+        <div class="homeinteraction" onclick="thanks()">致谢</div>
+
+        <script>
+            const option0 = document.getElementById("opt0"); 
+            option0.style.visibility = 'hidden';
+            const option1 = document.getElementById("opt1"); 
+            option1.style.visibility = 'hidden';
+            const option2 = document.getElementById("opt2"); 
+            option2.style.visibility = 'hidden';
+
+            function begin(){
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/gamebackground.jpg')";
+
+                const gettext = document.getElementById("Nob.1");
+                gettext.innerHTML = `
+                <div class="box1" onclick="box2()">
+                你是一名刚刚加入国际网络运维公司的新人，你的前辈安妮告诉你，在接触真实网络前，你必须在“全息业务模拟器”里完成培训。该系统模拟了过去的一些经典案例，准备好迎接挑战了吗？点击这里，开始你的培训之旅吧！
+                </div>
+                `;
+            }
+
+            function showIntroduction() {
+                alert("游戏简介：这是一款将复杂的网络协议栈知识转化为直观决策的游戏。你将扮演一名网络运维新人，在高度仿真的“全息业务模拟系统”中，处理从发送邮件到防御网络攻击的各种任务。通过为不同数据选择 TCP（可靠）、UDP（快速） 或 TLS（安全） 等传输规则，你将在一次次成功与失败中，亲身理解协议如何分层协作，最终掌握互联网通信的核心逻辑。");
+            }
+
+            function help() {
+                alert("帮助信息：\n1. 点击“开始游戏”进入游戏。\n2. 在游戏中选择章节，完成各种协议任务。\n3. 注意时间和客户要求，确保包裹准时送达。\n4. 本游戏旨在通过模拟协议适配员的工作，来展示协议栈的运作原理。祝你游戏愉快！");
+            }
+
+            function thanks() {
+                alert("致谢：\n1.感谢豆包提供的背景图案与技术指导。\n2.感谢您参与协议模拟器游戏！\n3.特别感谢舍友刘易同学的悉心指导");
+            }
+
+            function box2() {
+                const gettext = document.getElementById("Nob.1");
+                gettext.innerHTML = `
+                <div style="text-align: center; font-size: 50px;padding: 100px 0 50px">章节选择</div>
+                <div class="homeinteraction box2" onclick="text(1)">第一章：起航！第一个订单</div>
+                <div class="homeinteraction box2" onclick="text(2)">第二章：直播间的挑战</div>
+                <div class="homeinteraction box2" onclick="text(3)">第三章：钻石与窃贼</div>
+                `;
+            }
+
+            function text(textNum) {
+                const getimage = document.getElementById("Nob.1");
+                const gettext = document.getElementById("Nob.1");
+
+                switch(textNum) {
+                    case 1:
+                        document.getElementById("Nob.1").style.backgroundImage = "url('photo/plotbackground1.jpg')";
+                        gettext.innerHTML = `<div class="box1" onclick="choose0()">
+                            你是“比特物流”公司的新人，第一个客户是老教授，他要你送一份 《人类古文明研究》手稿 到海外博物馆。
+                        </div>`;
+                        alert("进入第一章：起航！第一个订单\n知识卡片：运送老教授的孤本《人类古文明研究》手稿，选可靠配送对应 TCP 协议核心逻辑：TCP 协议就像全程可跟踪、丢失必赔的物流，会把完整数据（手稿）拆分成分段数据包（编号包裹），每个环节（中转站）都需要确认签收，一旦出现丢失或顺序错乱就会重传补送，哪怕耗时久、成本高，也能保证最终数据完整无缺送达，完美适配手稿这类对完整性要求极高、可接受稍慢速度的核心数据传输场景，反之若追求快而放弃可靠保障，就会出现丢页、乱序的失败结果。");
+                        break;
+                    case 2:
+                        document.getElementById("Nob.1").style.backgroundImage = "url('photo/plotbackground2.jpg')";
+                        gettext.innerHTML = `<div class="box1" onclick="choose1()">
+                            网红主播“梦翎   ”要你帮忙，将她荒野求生的实时视频信号传回演播室。她强调：“画面可以有点雪花，但绝对不能卡住不动！”
+                        </div>`;
+                        alert("进入第二章：直播间的挑战\n网红主播荒野求生实时直播传输，选流畅优先对应 UDP 协议核心逻辑：UDP 协议如同只保速度、不兜底丢包的传输方式，不会像 TCP 那样纠结单个丢失的数据包（画面帧），也无需等待重传确认，始终保持数据高速连续推送，哪怕网络波动导致个别数据包丢失（画面偶尔马赛克），也不会造成整体卡顿，刚好契合直播这类实时性要求远高于个别数据完整性的场景；若用可靠模式（TCP），丢包后的重传等待会直接导致直播黑屏卡顿，完全满足不了实时流媒体的核心需求，而加密模式会额外增加延迟，也不适用于直播场景。");
+                        break;
+                    case 3:  
+                        document.getElementById("Nob.1").style.backgroundImage = "url('photo/plotbackground3.jpg')";
+                        gettext.innerHTML = `<div class="box1" onclick="choose2()">
+                            “V先生”要运送一批钻石。他暗示：“黑白两道都有人盯着这笔货。”
+                        </div>`;
+                        alert("进入第三章：钻石与窃贼运送\n V 先生的高价值钻石，选武装押运对应 TCP+TLS 加密安全模式核心逻辑：高价值钻石如同网络中的敏感高价值数据，面临被截获、调包的风险（黑白两道觊觎），普通运送（基础传输）无额外防护，极易遭遇中间人攻击导致数据被盗调包；而 TCP+TLS 加密安全模式就像武装押运，既依托 TCP 协议保证数据可靠传输不丢失，又叠加最高级别加密与身份验证机制，给数据穿上 “安全铠甲”，能有效抵御截获、篡改、伪造等安全威胁，确保高敏感、高价值数据从起点到终点全程安全，是涉密、高价值数据传输的最优选择。");
+                        break;
+                }
+            }
+
+            function choose0(){
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                gettext.innerHTML = '';
+                option0.style.visibility = 'visible';
+            }
+
+            function box4(){
+                option0.style.visibility = 'hidden';
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/plotbackground4.jpg')";
+                gettext.innerHTML = `
+                <div class="box1" onclick="choose0()">
+                    手稿被精心包装，分成多个编号包裹。每个中转站都有签收确认。最终完整送达，教授给你五星好评！
+                </div>
+                `;
+            }
+
+            function box5(){
+                option0.style.visibility = 'hidden';
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/plotbackground5.jpg')";
+                gettext.innerHTML = `
+                <div class="box1" onclick="choose0()">
+                    手稿被匆匆塞进邮筒。你收到消息：“包裹已部分送达，但第3、7、12页丢失，且顺序混乱。” 博物馆长勃然大怒，教授失望地解雇了你。
+                </div>
+                `;
+            }
+
+            function box6(){
+                option0.style.visibility = 'hidden';
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/plotbackground6.jpg')";
+                gettext.innerHTML = `
+                <div class="box1" onclick="choose0()">
+                    安妮：嘿！那是孤本！必须选A啊！
+                </div>
+                `;
+            }
+
+
+            function choose1(){
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                gettext.innerHTML = '';
+                option1.style.visibility = 'visible';
+            }
+
+            function box7(){
+                option1.style.visibility = 'hidden';
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/plotbackground7.jpg')";
+                gettext.innerHTML = `
+                <div class="box1" onclick="choose1()">
+                    一开始很好，但网络波动导致一个数据包丢失。TCP坚持要重传这个包，视频流卡住等待，整整5秒黑屏！直播间观众跑光了，梦翎崩溃。。”
+                </div>
+                `;
+            }
+
+            function box8(){
+                option1.style.visibility = 'hidden';
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/plotbackground2.jpg')";
+                gettext.innerHTML = `
+                <div class="box1" onclick="choose1()">
+                   画面持续流畅传输，偶尔有马赛克（丢包），但主播惊险逃脱野兽的瞬间被实时播出，上了热搜！梦翎给你巨额奖金。”
+                </div>
+                `;
+            }
+
+            function box9(){
+                option1.style.visibility = 'hidden';
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/plotbackground9.jpg')";
+                gettext.innerHTML = `
+                <div class="box1" onclick="choose1()">
+                    同事吐槽：“加密是好，但加重了延迟，直播会卡的！”
+                </div>
+                `;
+            }
+
+            function choose2(){
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                gettext.innerHTML = '';
+                option2.style.visibility = 'visible';
+            }
+
+            function box10(){
+                option2.style.visibility = 'hidden';
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/plotbackground10.jpg')";
+                gettext.innerHTML = `
+                <div class="box1" onclick="choose2()">
+                    货物在中转站被“内鬼”调包。V先生收到一箱石头。第二天，新闻播报：“巨额加密货币失窃……” 你的公司面临起诉。
+                </div>
+                `;
+            }
+
+            function box11(){
+                option2.style.visibility = 'hidden';
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/plotbackground11.jpg')";
+                gettext.innerHTML = `
+                <div class="box1" onclick="choose2()">
+                  运输途中，盗贼企图截获货物，但因为货物被高度保护，他们无法打开。阻止了“中间人攻击”。后盗贼被警察抓捕归案。货物安全送达，V先生成为你的长期VIP。
+                </div>
+                `;
+            }
+
+            function box12(){
+                option2.style.visibility = 'hidden';
+                const gettext = document.getElementById("Nob.1");
+                const getimage = document.getElementById("Nob.1"); 
+                getimage.style.backgroundImage = "url('photo/plotbackground6.jpg')";
+                gettext.innerHTML = `
+                <div class="box1" onclick="choose2()">
+                安妮翻了个白眼：“醒醒！这可是钻石！”
+                </div>
+                `;
+            }
+
+            function returnback(){
+                option0.style.visibility = 'hidden';
+                option1.style.visibility = 'hidden';
+                option2.style.visibility = 'hidden';
+                document.getElementById("Nob.1").style.backgroundImage = "url('photo/gamebackground.jpg')";
+                box2();
+            }
+
+            function firstpage(){
+                option0.style.visibility = 'hidden';
+                option1.style.visibility = 'hidden';
+                option2.style.visibility = 'hidden';
+                document.getElementById("Nob.1").style.backgroundImage = "url('photo/homepage.jpg')";
+                const gettext = document.getElementById("Nob.1");
+                gettext.innerHTML = `
+                <div style="text-align: center; font-size: 50px;padding: 100px 0 50px">协议模拟器</div>
+                <div class="homeinteraction" onclick="begin()">开始游戏</div>
+                <div class="homeinteraction" onclick="showIntroduction()">游戏简介</div>
+                <div class="homeinteraction" onclick="help()">帮助</div>
+                <div class="homeinteraction" onclick="thanks()">致谢</div>
+                `;
+            }
+
+
+        </script>
+</body>
+</html>
